@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu retorno solar · scroll</title>
+<meta name="claude:search" content="Una lectura de tarot de cumpleaños contada como una página larga que se revela al hacer scroll. Las cartas de estilo grabado en blanco y negro se voltean al llegar a ellas y el texto aparece frase por frase, mientras el fondo pasa del amanecer a la noche. Parecido a una landing page narrativa o un relato con scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070918;--ink:#ece6d8;--acc:#f2b27a;--glow:#e2725b;--paper:#fbfaf6;--black:#141210;
+--t:'IM Fell English',Georgia,serif;--sc:'IM Fell English SC',Georgia,serif;--b:'Spectral',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html.locked,html.locked body{overflow:hidden;height:100%}
+html{background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink);font:17px/1.6 var(--b);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body[data-p=dawn]{--acc:#f2b27a;--glow:#e2725b}
+body[data-p=morning]{--acc:#9fd3f0;--glow:#3f7fb8}
+body[data-p=noon]{--acc:#ffd76a;--glow:#c99a2e}
+body[data-p=afternoon]{--acc:#ffb36b;--glow:#c8642c}
+body[data-p=dusk]{--acc:#ff9fb4;--glow:#9c3a6a}
+body[data-p=night]{--acc:#cfd8ff;--glow:#3b3f9a}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+#glow{position:fixed;inset:auto -20% -45svh -20%;height:90svh;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,var(--glow),transparent 62%);opacity:.38;transition:background 2s ease}
+main,header{position:relative;z-index:1}
+header{position:fixed}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+
+header{position:fixed;inset:0 0 auto 0;height:56px;display:flex;align-items:center;gap:12px;padding:0 16px 0 24px;z-index:5;pointer-events:none}
+header>*{pointer-events:auto}
+.ic{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;opacity:.75}
+.ic[hidden]{display:none}
+.track{flex:1;height:2px;background:color-mix(in srgb,var(--ink) 22%,transparent);position:relative;border-radius:2px}
+.track i{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+
+section{min-height:100svh;padding:72px 20px 12svh}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:28px}
+.cs{padding:0;position:relative}
+.cs .stage{position:sticky;top:0;height:100svh;padding:64px 20px 16px}
+.cs .wrap{height:100%;grid-template-rows:minmax(0,44%) minmax(0,1fr);gap:18px}
+.slot{display:flex;align-items:center;justify-content:center;container-type:size;height:100%}
+.mover{will-change:transform;position:relative;z-index:2}
+.pic{display:flex;align-items:center;justify-content:center;gap:16px;perspective:1400px}
+.txt{max-width:600px;width:100%;margin:0 auto;overflow:hidden;max-height:100%}
+@media(min-width:900px){
+ .cs .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:minmax(0,1fr);gap:64px;align-items:center}
+ .cs .txt{margin:0}
+}
+.kick{font:15px var(--sc);color:var(--acc);margin:0 0 4px}
+h1{font:400 clamp(34px,6.4vw,52px)/1.05 var(--t);margin:0 0 22px}
+.txt p{margin:0 0 18px;font-size:clamp(17px,2.2vw,20px)}
+.txt p.sig{font:italic 28px var(--t)}
+.txt p.soft{opacity:.8;font-style:italic}
+.blank{border-bottom:1.5px dashed var(--acc);padding:0 4px;font-style:italic;opacity:.85}
+.rv{opacity:0;transform:translateY(18px);filter:blur(3px);transition:opacity 1s ease,transform 1s ease,filter 1s ease}
+.rv.on{opacity:1;transform:none;filter:none}
+.rv:not(.on){opacity:0!important}
+.dg{font-family:var(--b);font-variant-numeric:lining-nums;font-size:.9em}
+.mark{height:1px}
+.btn{min-height:48px;padding:12px 26px;border-radius:999px;border:1.5px solid var(--ink);font:19px var(--t)}
+.mini{position:fixed;right:18px;bottom:18px;z-index:6;min-height:44px;padding:8px 16px;font-size:15px;background:rgba(7,9,24,.55);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity 1s ease}
+.mini.on{opacity:1;pointer-events:auto}
+.btn:hover{background:var(--ink);color:var(--bg)}
+
+/* bienvenida */
+#hero{display:grid;place-items:center;text-align:center;padding-bottom:20px}
+#hero .wrap{grid-template-columns:1fr;justify-items:center;gap:8px}
+.sun{width:min(90vw,460px);height:min(42svh,360px);position:relative;overflow:hidden}
+.sun::before{content:"";position:absolute;left:50%;bottom:28%;width:46%;aspect-ratio:1;transform:translate(-50%,50%);border-radius:50%;background:radial-gradient(circle,var(--acc) 0 38%,transparent 39%),repeating-conic-gradient(var(--acc) 0 3deg,transparent 3deg 12deg);animation:rise 3.2s cubic-bezier(.2,.7,.2,1) both}
+.sun::after{content:"";position:absolute;inset:72% 0 0 0;background:repeating-linear-gradient(180deg,var(--ink) 0 1.5px,transparent 1.5px 9px);opacity:.55;border-top:2px solid var(--ink)}
+@keyframes rise{from{transform:translate(-50%,110%)}}
+#hero h1{font-size:clamp(44px,9vw,76px);margin:6px 0 26px}
+.cue{margin-top:28px;font:italic 16px var(--t);opacity:0;transition:opacity .8s}
+html:not(.locked) .cue{opacity:.75}
+.cue svg{display:block;margin:6px auto 0;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+html:not(.locked) #go{visibility:hidden}
+
+/* cartas */
+.card{width:min(100cqw,56cqh,340px);aspect-ratio:9/16;position:relative;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.3,.7,.2,1);flex:none}
+.pic.two .card{width:min(calc(50cqw - 8px),56cqh,340px)}
+.card.up{transform:rotateY(180deg)}
+.face,.back{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px -20px rgba(0,0,0,.9)}
+.face{transform:rotateY(180deg);background:var(--paper);color:var(--black)}
+.back{background:var(--black) url(media/reverso.jpg) center/cover no-repeat}
+.face img,.face video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:7px;border:3px double var(--black);display:grid;grid-template-rows:auto 1fr auto;text-align:center;padding:8px}
+.ph b{font:400 clamp(16px,2.6vh,24px) var(--sc)}
+.ph span{display:grid;place-items:center;font-size:clamp(54px,12vh,110px);line-height:1;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(20,18,16,.07) 5px 6px)}
+.ph em{font:400 clamp(14px,2.2vh,20px) var(--sc);font-style:normal;border-top:1px solid var(--black);padding-top:6px}
+.card.fx .face{animation:cglow 2.2s .55s ease-out both}
+@keyframes cglow{0%{box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}30%{box-shadow:0 0 70px 22px color-mix(in srgb,var(--acc) 75%,transparent)}100%{box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}}
+.card.fx .face::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.85) 50%,transparent 65%);background-size:250% 100%;animation:sheen 1.4s .75s ease-in-out both}
+@keyframes sheen{from{background-position:120% 0}to{background-position:-30% 0}}
+.spark{position:fixed;z-index:9;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);pointer-events:none;background:var(--acc);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:fly 1.6s cubic-bezier(.15,.7,.3,1) both}
+@keyframes fly{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(160deg);opacity:0}}
+.deck{position:relative;width:min(70cqw,52cqh,280px);aspect-ratio:9/16}
+.deck .card{position:absolute;inset:0;width:100%}
+
+/* 37 */
+section.num{padding:0 20px}
+.numbox{position:sticky;top:0;height:100svh;display:grid;place-content:center;text-align:center;gap:6px}
+.num{font:400 clamp(100px,24vw,200px)/1 var(--b);font-variant-numeric:lining-nums;color:var(--acc);transition:opacity .5s,transform .5s}
+.num.swap{opacity:0;transform:scale(.9)}
+.numbox p{max-width:520px;margin:10px auto 0;font-size:clamp(17px,2.2vw,20px)}
+.spacer{height:70svh}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body data-p="dawn">
+<canvas id="sky" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div>
+<header>
+ <div class="track" aria-hidden="true"><i id="dot" style="left:0"></i></div>
+ <button class="ic" id="snd" aria-label="Sonido" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" d="M16 9a4 4 0 010 6M19 6a8 8 0 010 12"/></svg></button>
+</header>
+<main id="story"></main>
+<button class="btn mini" id="top">Volver al principio</button>
+<audio id="music" loop preload="auto"></audio>
+<audio id="cardfx" src="media/carta.mp3" preload="auto"></audio>
+
+<script>
+{
+/* ============ PARA GABRIEL: lo que puedes cambiar ============
+   1) Los corchetes de la carta (déjalos en '' para que salgan como espacio marcado).
+   2) Las imágenes, videos y audios de Leonardo: pon el archivo en la carpeta media/
+      y escribe su nombre aquí. Si un espacio queda vacío, se ve la carta dibujada.
+   Abre la página con #editar al final del enlace para ver dónde va cada archivo. */
+const DATOS = {
+  nombre: 'Preciosa',        // cómo la llamas tú
+  tiempo: '6:15:42',        // su tiempo en el 70.3
+  amistades: '',     // un momento o una persona
+  thanksgiving: '“Otra vez Gabi hace el pavo solo… Pero solamente lo hace porque estás tú y haces que todo suceda.”',  // un detalle que solo ustedes sepan
+  firma: 'Gabriel'
+};
+const MEDIA = {
+  musica:      {audio:'musica-v2.mp3'},                    // música de fondo, suena desde el primer toque
+  amanecer:    {img:'', video:'', audio:''},  // pantalla de bienvenida
+  sol:         {img:'el-sol.jpg', video:'', audio:''},  // XIX El Sol
+  muerte:      {img:'muerte.jpg', video:'', audio:''},  // XIII La Muerte
+  carro:       {img:'carro.jpg', video:'', audio:''},  // VII El Carro
+  loco:        {img:'loco.jpg', video:'', audio:''},  // 0 El Loco
+  templanza:   {img:'templanza.jpg', video:'', audio:''},  // XIV La Templanza
+  emperatriz:  {img:'emperatriz.jpg', video:'', audio:''},  // III La Emperatriz
+  luna:        {img:'luna.jpg', video:'', audio:''},  // XVIII La Luna
+  enamorados:  {img:'enamorados.jpg', video:'', audio:''},  // VI Los Enamorados
+  rueda:       {img:'rueda.jpg', video:'', audio:''},  // X La Rueda de la Fortuna
+  final:       {img:'infinita.jpg', video:'', audio:''}   // XXXVII Infinita (o Mi Mamisonga)
+};
+const FINAL = {n:'XXXVII', name:'Infinita'};   // cambia a 'Mi Mamisonga' si prefieres esa
+
+/* ============ La historia ============ */
+const CARDS = {
+  sol:{n:'XIX',name:'El Sol',g:'☉'}, muerte:{n:'XIII',name:'La Muerte',g:'♏'},
+  carro:{n:'VII',name:'El Carro',g:'♋'}, loco:{n:'0',name:'El Loco',g:'△'},
+  templanza:{n:'XIV',name:'La Templanza',g:'♐'}, emperatriz:{n:'III',name:'La Emperatriz',g:'♀'},
+  luna:{n:'XVIII',name:'La Luna',g:'♓'}, enamorados:{n:'VI',name:'Los Enamorados',g:'♊'},
+  rueda:{n:'X',name:'La Rueda de la Fortuna',g:'♃'}, final:{n:FINAL.n,name:FINAL.name,g:'∞'}
+};
+const F = {flip:1};
+const LBL = {nombre:'tu nombre para ella',tiempo:'tu tiempo',amistades:'un momento o una persona',thanksgiving:'un detalle que solo ustedes sepan'};
+const b = k => DATOS[k] ? DATOS[k] : '__'+k;
+const S = [
+ {p:'dawn',kind:'sun',media:'amanecer',big:1,kick:'18 de diciembre',title:'¡Buenos días, Sagitario!',beats:[],hint:'Toca cuando estés lista'},
+ {p:'dawn',cards:['sol'],up:1,kick:'Tu retorno solar',title:'Hoy cumples 37',beats:[
+   'Hoy el Sol vuelve al punto exacto donde estaba cuando naciste.',
+   'Los astrólogos lo llaman retorno solar.',
+   'Y es tu año nuevo de verdad.']},
+ {p:'morning',kind:'deck',kick:'Una carta para cada cosa',title:'Comencemos con tu carta',beats:[
+   ()=>b('nombre')+':',
+   'Quise leerte el año que cierras como se leen las cartas, una por una,',
+   'porque cada cosa que viviste tiene una que le queda.',
+   {soft:'Toca cada carta para voltearla.'}]},
+ {p:'morning',cards:['muerte'],kick:'XIII · el duelo',title:'La Muerte',beats:[F,
+   'Esta carta asusta a quien no la conoce, y casi nunca habla de una muerte literal. Habla de lo que concluye para que algo, que tal vez no sabemos qué es, pueda suceder.',
+   'Este año cargaste un duelo, y cargarlo pesa más de lo que se ve desde afuera.',
+   'No te pido que lo sueltes ni que lo superes.',
+   'Te pido que recuerdes que no tienes que llevarlo sola.']},
+ {p:'morning',cards:['carro'],kick:'VII · tu marca',title:'El Carro',beats:[F,
+   'El Carro es la voluntad que avanza con dirección.',
+   ()=>'Este año lograste tu mejor marca en el 70.3 ('+b('tiempo')+'), y eso no fue suerte: fueron madrugadas, kilómetros y días en los que no tenías ganas, pero rodaste de la cama y te levantaste.',
+   'Sagitario es el arquero, el que apunta lejos y llega.']},
+ {p:'noon',cards:['loco'],kick:'0 · las amistades que llegaron',title:'El Loco',beats:[F,
+   'El Loco da el primer paso con una sonrisa, sin saber qué hay adelante.',
+   'Este año llegaron personas con las que te ríes de cosas sin sentido, y verte reír así es de lo mejor que me pasó.']},
+ {p:'noon',cards:['templanza'],kick:'XIV · tu carta',title:'La Templanza',beats:[F,
+   'Es tu carta. Dos copas, y el agua pasando de una a otra sin parar.',
+   'Las relaciones se mantienen vivas mientras algo fluye entre las personas,',
+   'y este año tomaste la decisión, aun cuando costaba, de seguir pasando el agua.',
+   'Y me llena de orgullo y mucho sentimiento eso.']},
+ {p:'afternoon',cards:['emperatriz'],kick:'III · Thanksgiving',title:'La Emperatriz',beats:[F,
+   'La carta de la mesa llena, del cuidado y de la abundancia.',
+   'Este Thanksgiving fue de esos días que uno quiere guardar completos en la memoria, donde tuvimos que detenernos para estar presentes un minuto y poder absorberlo.',
+   ()=>b('thanksgiving')]},
+ {p:'dusk',cards:['luna','enamorados'],kick:'XVIII y VI · nuestros ciclos',title:'La Luna y Los Enamorados',beats:[F,
+   'La Luna es la carta de las fases, y la marea que mueve a cada uno mueve también al otro.',
+   'Tú y yo hemos tenido ciclos que no siempre fueron sencillos, juntos y por separado.',
+   'Los Enamorados no es la carta de lo fácil, sino la de elegir,',
+   'y yo te elijo en cualquier fase.']},
+ {p:'dusk',kind:'num',kick:'Tu año',title:'Treinta y siete',beats:[{num:'3 + 7'},{num:'10'},
+   'Treinta y siete suma diez, y el diez es la Rueda.']},
+ {p:'night',cards:['rueda'],kick:'X · 37',title:'La Rueda de la Fortuna',beats:[F,
+   'Una rueda no se queda arriba ni abajo: gira.',
+   'Júpiter, el planeta que rige tu signo, es el de la expansión y la buena fortuna.',
+   'No te prometo un año sin peso.',
+   'Te prometo que la rueda sigue girando, y que me quedo contigo mientras gira.']},
+ {p:'night',cards:['final'],kick:'La última carta',title:'',beats:[
+   'Esta no está en ninguna baraja.',F,
+   'Porque eso mismo eres.',
+   'Y no existirá lectura, ni astros que puedan descifrarte, porque infinita eres: alegría, angustia, ansiedad, éxtasis, impulsividad, vagancia.',
+   'Eres sol, eres luna, cielo y suelo, mar y tierra.',
+   'Un sinfín de actitudes, emociones y sentimientos te componen, y cambian a diario.',
+   'Eres todo lo que puedes ser, y lo que no, mañana lo descifras.',
+   'Feliz cumpleaños, amor.',
+   ()=>({sig:DATOS.firma}),
+   {end:1}]}
+];
+
+
+/* ============ Motor (scroll) ============ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sound = false;
+if(MEDIA.musica.audio){ $('music').src = 'media/'+MEDIA.musica.audio; $('music').volume = .7; }
+$('snd').hidden = !MEDIA.musica.audio;
+
+function mediaEl(key){
+  const m = MEDIA[key]||{};
+  if(m.video) return '<video src="media/'+esc(m.video)+'" autoplay muted loop playsinline onerror="this.remove()"></video>';
+  if(m.img) return '<img alt="" src="media/'+esc(m.img)+'" onerror="this.remove()">';
+  return '';
+}
+function card(key, up){
+  const c = CARDS[key];
+  return '<div class="card'+(up?' up':'')+'"><div class="back"></div><div class="face">'+
+    '<div class="ph"><b>'+esc(c.n)+'</b><span>'+c.g+'&#xFE0E;</span><em>'+esc(c.name)+'</em></div>'+mediaEl(key)+'</div></div>';
+}
+function line(x){
+  const v = typeof x === 'function' ? x() : x;
+  if(typeof v === 'string'){
+    const html = v.startsWith('__') ? '<span class="blank">'+(LBL[v.slice(2).replace(/\W+$/,'')]||'')+'</span>'+esc(v.slice(2).replace(/^\w+/,'')) :
+      esc(v).replace(/__(\w+)/g,(m,k)=>'<span class="blank">'+(LBL[k]||k)+'</span>');
+    return '<p class="rv">'+html+'</p>';
+  }
+  if(v.soft) return '<p class="rv soft">'+esc(v.soft.replace('Toca cada carta para voltearla.','Sigue bajando: cada carta se voltea al llegar a ella.'))+'</p>';
+  if(v.sig) return '<p class="rv sig">'+esc(v.sig)+'</p>';
+  if(v.end) return '<div class="rv"><button class="btn" id="top">Volver al principio</button></div>';
+  return '';
+}
+
+{ const L=S[S.length-1];
+  L.beats=L.beats.filter(x=>typeof x!=='function'&&!(x&&(x.sig||x.end))).map(x=>x==='Feliz cumpleaños, amor.'?'Feliz cumpleaños, mi amor.':x); }
+const dg = t => esc(t).replace(/\d+/g,'<span class="dg">$&</span>');
+let html = '';
+S.forEach((sc,i)=>{
+  if(sc.kind==='sun'){
+    html += '<section id="hero" data-p="'+sc.p+'"><div class="wrap"><div class="sun"></div><p class="kick">'+esc(sc.kick)+'</p><h1>'+esc(sc.title)+'</h1>'+
+      '<button class="btn" id="go">Toca cuando estés lista</button>'+
+      '<div class="cue">Desliza hacia abajo<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l7 7 7-7"/></svg></div></div></section>';
+    return;
+  }
+  if(sc.kind==='num'){
+    const nums = sc.beats.filter(x=>x&&x.num);
+    const rest = sc.beats.filter(x=>!(x&&x.num));
+    html += '<section class="num" data-p="'+sc.p+'"><div class="numbox"><p class="kick">'+esc(sc.kick)+'</p><div class="num">37</div><div>'+rest.map(line).join('')+'</div></div>'+
+      '<div style="margin-top:-100svh">'+['37'].concat(nums.map(n=>n.num)).map(n=>'<div class="spacer mark" data-num="'+n+'"></div>').join('')+'<div class="spacer mark" data-num="end"></div></div></section>';
+    return;
+  }
+  let pic;
+  if(sc.kind==='deck') pic = '<div class="deck">'+[0,1,2].map(j=>'<div class="card" style="transform:translate('+(j*7)+'px,'+(-j*7)+'px) rotate('+(j*3-3)+'deg)"><div class="back"></div></div>').join('')+'</div>';
+  else pic = sc.cards.map(k=>card(k, sc.up)).join('');
+  const ls = sc.beats.filter(x=>x!==F);
+  const flip = sc.beats.includes(F);
+  html += '<section class="cs" data-p="'+sc.p+'"'+(flip?' data-flip':'')+' data-n="'+ls.length+'"><div class="stage"><div class="wrap"><div class="slot"><div class="mover"><div class="pic'+(sc.cards&&sc.cards.length>1?' two':'')+'">'+pic+'</div></div></div>'+
+    '<div class="txt"><div class="head rv">'+(sc.kick?'<p class="kick">'+dg(sc.kick)+'</p>':'')+(sc.title?'<h1>'+dg(sc.title)+'</h1>':'')+'</div>'+ls.map(line).join('')+'</div></div></div></section>';
+});
+$('story').innerHTML = html;
+
+/* sonido y efectos */
+function flipFx(sec){
+  const cards=[...sec.querySelectorAll('.pic .card')];
+  cards.forEach(c=>c.classList.add('up','fx'));
+  if(sound){ const c=$('cardfx'); c.currentTime=0; c.play().catch(()=>{}); }
+  if(calm) return;
+  setTimeout(()=>cards.forEach(c=>{
+    const r=c.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    for(let i=0;i<22;i++){
+      const e=document.createElement('i'),a=Math.random()*6.283,d=r.height*(.45+Math.random()*.5);
+      e.className='spark';
+      e.style.cssText='left:'+cx+'px;top:'+cy+'px;--s:'+(6+Math.random()*12)+'px;--x:'+(Math.cos(a)*d)+'px;--y:'+(Math.sin(a)*d)+'px;animation-delay:'+(Math.random()*.25)+'s';
+      document.body.appendChild(e); setTimeout(()=>e.remove(),2200);
+    }
+  }),550);
+}
+function setWave(){ $('wave').style.opacity = sound ? 1 : 0; }
+setWave();
+
+/* cartas: centro -> lado, luego texto línea por línea */
+const HOLD=.35, MOVE=.6, STEP=.42, TAIL=.5;
+const css=[...document.querySelectorAll('.cs')].map(sec=>{
+  const n=+sec.dataset.n;
+  const fin=sec===[...document.querySelectorAll('.cs')].pop();
+  sec.style.height=((1+HOLD+MOVE+(n+1)*STEP+TAIL+(fin?MOVE+.6:0))*100)+'svh';
+  return {sec,n,mover:sec.querySelector('.mover'),stage:sec.querySelector('.stage'),txt:sec.querySelector('.txt'),
+    fin,rv:[...sec.querySelectorAll('.txt .rv')],flip:sec.hasAttribute('data-flip'),flipped:false,shown:0};
+});
+function measure(){
+  const vw=innerWidth, vh=innerHeight;
+  css.forEach(c=>{
+    c.mover.style.transform='none';
+    const r=c.mover.getBoundingClientRect(), st=c.stage.getBoundingClientRect();
+    const top=r.top-st.top, left=r.left-st.left;
+    c.dx=vw/2-(left+r.width/2);
+    c.dy=(28+vh/2)-(top+r.height/2);
+    c.s0=Math.max(1,Math.min(1.3,(vh-110)*.92/r.height,vw*.86/r.width));
+  });
+  update();
+}
+const clamp=v=>Math.max(0,Math.min(1,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function update(){
+  const vh=innerHeight;
+  css.forEach(c=>{
+    const r=c.sec.getBoundingClientRect();
+    if(r.bottom<-vh||r.top>vh*1.5) return;
+    const y=-r.top/vh;
+    const t=ease(clamp((y-HOLD)/MOVE));
+    const back=c.fin?ease(clamp((y-HOLD-MOVE-(c.n+1)*STEP-.15)/MOVE)):0;
+    const k=Math.max(1-t,back);
+    if(c.fin){ c.txt.style.opacity=1-back; $('top').classList.toggle('on',back>.95); }
+    c.mover.style.transform='translate('+(c.dx*k)+'px,'+(c.dy*k)+'px) scale('+(1+(c.s0-1)*k)+')';
+    if(c.flip&&!c.flipped&&y>-.3){ c.flipped=true; flipFx(c.sec); }
+    const want = y<HOLD+MOVE-.02 ? 0 : Math.min(c.rv.length, Math.floor((y-HOLD-MOVE)/STEP)+1);
+    if(want>c.shown){
+      for(let i=c.shown;i<want;i++) c.rv[i].classList.add('on');
+      c.shown=want;
+      c.txt.scrollTo({top:c.txt.scrollHeight,behavior:calm?'auto':'smooth'});
+    }
+  });
+}
+let raf=0;
+addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(()=>{raf=0;update();}); },{passive:true});
+addEventListener('resize',measure);
+measure(); document.fonts?.ready.then(measure);
+
+/* el 37 */
+const numObs = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  const v=e.target.dataset.num, sec=e.target.closest('section'), n=sec.querySelector('.num');
+  if(v==='end'){ sec.querySelectorAll('.numbox .rv').forEach(p=>p.classList.add('on')); return; }
+  if(n.textContent===v) return;
+  n.classList.add('swap'); setTimeout(()=>{ n.textContent=v; n.classList.remove('swap'); },calm?0:300);
+}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('[data-num]').forEach(el=>numObs.observe(el));
+
+/* color del momento del día */
+const secs=[...document.querySelectorAll('section')];
+const dayObs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) document.body.dataset.p=e.target.dataset.p; }),{rootMargin:'-50% 0px -50% 0px'});
+secs.forEach(s=>dayObs.observe(s));
+
+/* barra del sol */
+const dot=$('dot');
+function prog(){ const m=document.documentElement.scrollHeight-innerHeight; dot.style.left=(m>0?scrollY/m*100:0)+'%'; }
+addEventListener('scroll',prog,{passive:true}); addEventListener('resize',prog); prog();
+
+/* cielo: estrellas y constelaciones */
+const sky=$('sky'), cx=sky.getContext('2d');
+const CONS=[
+ {name:'Sagitario',at:[.62,.9],sz:.34,s:[[.15,.62],[.35,.62],[.42,.45],[.58,.6],[.3,.8],[.7,.75],[.75,.5],[.88,.68],[.5,.3]],l:[[0,1],[1,2],[2,3],[3,1],[1,4],[4,5],[5,3],[3,6],[6,7],[7,5],[2,8]]},
+ {name:'Escorpión',at:[.12,2.4],sz:.38,s:[[.1,.1],[.18,.2],[.3,.28],[.38,.4],[.42,.55],[.45,.7],[.55,.82],[.7,.86],[.82,.8],[.86,.68],[.02,.24]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[1,10]]},
+ {name:'Osa Mayor',at:[.58,4.1],sz:.4,s:[[.05,.3],[.22,.25],[.38,.33],[.52,.42],[.58,.62],[.85,.62],[.88,.4]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]]},
+ {name:'Leo',at:[.1,5.9],sz:.34,s:[[.2,.15],[.1,.25],[.12,.4],[.25,.48],[.35,.38],[.3,.22],[.7,.55],[.9,.72],[.65,.75]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[3,6],[6,7],[7,8],[8,3]]},
+ {name:'Piscis',at:[.6,7.6],sz:.38,s:[[.05,.2],[.15,.3],[.3,.45],[.5,.6],[.6,.75],[.75,.7],[.9,.65],[.95,.5],[.85,.45]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,6]]},
+ {name:'Géminis',at:[.15,9.3],sz:.32,s:[[.2,.1],[.45,.12],[.22,.4],[.48,.42],[.25,.75],[.5,.78],[.15,.9],[.6,.92]],l:[[0,2],[2,4],[4,6],[1,3],[3,5],[5,7],[2,3]]}
+];
+let stars=[], W=0, H=0, DPR=1, shoot=null;
+function sizeSky(){
+  DPR=Math.min(2,devicePixelRatio||1); W=innerWidth; H=innerHeight;
+  sky.width=W*DPR; sky.height=H*DPR; cx.setTransform(DPR,0,0,DPR,0,0);
+  const n=Math.round(W*H/2200); stars=[];
+  for(let i=0;i<n;i++) stars.push({x:Math.random()*W,y:Math.random()*H*3,r:Math.random()<.92?Math.random()*1+.3:Math.random()*1.4+1,d:[.04,.1,.18][i%3],p:Math.random()*6.28,v:.5+Math.random()*1.5});
+}
+function drawSky(now){
+  const sy=scrollY; cx.clearRect(0,0,W,H);
+  for(const s of stars){
+    const y=((s.y-sy*s.d)%(H*3)+H*3)%(H*3); if(y>H) continue;
+    const a=calm?.8:.55+.45*Math.sin(now/1000*s.v+s.p);
+    cx.globalAlpha=a; cx.fillStyle='#fff'; cx.beginPath(); cx.arc(s.x,y,s.r,0,6.283); cx.fill();
+  }
+  const acc=getComputedStyle(document.body).getPropertyValue('--acc')||'#fff';
+  cx.font='15px "IM Fell English SC", Georgia, serif';
+  for(const c of CONS){
+    const size=Math.min(W,H)*c.sz*(W<600?1.5:1), ox=c.at[0]*W*(W<600?.6:1), oy=c.at[1]*H-sy*.22;
+    if(oy>H||oy+size<-40) continue;
+    const pts=c.s.map(p=>[ox+p[0]*size,oy+p[1]*size]);
+    cx.globalAlpha=.28; cx.strokeStyle=acc; cx.lineWidth=1;
+    cx.beginPath(); for(const [a,b] of c.l){ cx.moveTo(...pts[a]); cx.lineTo(...pts[b]); } cx.stroke();
+    for(const p of pts){ cx.globalAlpha=.9; cx.fillStyle='#fff'; cx.beginPath(); cx.arc(p[0],p[1],1.8,0,6.283); cx.fill();
+      cx.globalAlpha=.18; cx.beginPath(); cx.arc(p[0],p[1],5,0,6.283); cx.fill(); }
+    cx.globalAlpha=.45; cx.fillStyle=acc; cx.fillText(c.name,ox,oy+size+18);
+  }
+  if(!calm){
+    if(!shoot&&Math.random()<.004) shoot={x:Math.random()*W*.8+W*.1,y:Math.random()*H*.4,t:0};
+    if(shoot){ shoot.t+=1; const k=shoot.t/40, x=shoot.x+k*260, y=shoot.y+k*120;
+      const g=cx.createLinearGradient(x-90,y-42,x,y); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(1,'rgba(255,255,255,.9)');
+      cx.globalAlpha=1-k; cx.strokeStyle=g; cx.lineWidth=1.5; cx.beginPath(); cx.moveTo(x-90,y-42); cx.lineTo(x,y); cx.stroke();
+      if(k>=1) shoot=null; }
+  }
+  cx.globalAlpha=1;
+  if(!calm) requestAnimationFrame(drawSky);
+}
+sizeSky(); addEventListener('resize',sizeSky);
+if(calm) addEventListener('scroll',()=>drawSky(0),{passive:true});
+requestAnimationFrame(drawSky);
+
+/* comenzar */
+function begin(){
+  document.documentElement.classList.remove('locked');
+  if(MEDIA.musica.audio){ sound=true; $('music').play().catch(()=>{ sound=false; setWave(); }); setWave(); }
+  setTimeout(()=>secs[1].scrollIntoView({behavior:calm?'auto':'smooth'}),350);
+}
+$('go').addEventListener('click',begin);
+$('snd').addEventListener('click',()=>{
+  sound=!sound; setWave();
+  if(sound) $('music').play().catch(()=>{}); else $('music').pause();
+});
+document.addEventListener('click',e=>{ if(e.target.closest('#top')) scrollTo({top:0,behavior:calm?'auto':'smooth'}); });
+scrollTo(0,0);
+}
+</script>
+</body>
+</html>
